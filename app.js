@@ -44,9 +44,55 @@ const caseStudies = {
  }
 };
 
+// Additional case-study perspectives: distinct from implementation and validation claims.
+const caseNotes = {
+  "caixapro": {
+    "approach": "IA como apoio à pesquisa, à especificação e à revisão de alternativas técnicas. As regras de negócio e a validação dos resultados ficam sob responsabilidade humana.",
+    "challenge": "Manter os registros consistentes quando a conexão falha e evitar que problemas de sincronização impeçam o uso do sistema.",
+    "learning": "Separar operação local e sincronização ajuda a pensar em continuidade de uso; fluxos financeiros precisam de testes de consistência.",
+    "next": "Concluir a homologação e conferir os fluxos de venda, recebimento e sincronização."
+  },
+  "investpro": {
+    "approach": "Apoio de ferramentas de IA no desenvolvimento e na revisão, sem apresentar recomendações financeiras automáticas como garantias de resultado.",
+    "challenge": "Conciliar informações financeiras, conteúdo educacional e acessibilidade em uma mesma experiência.",
+    "learning": "Acessibilidade é um requisito funcional: leitura, navegação e retomada dos estudos precisam ser avaliadas junto com os cálculos.",
+    "next": "Validar a RC9 e conferir os fluxos de estudo, persistência e acessibilidade."
+  },
+  "novalise": {
+    "approach": "Estudo de IA aplicada à organização do trabalho e à colaboração em projetos, com supervisão humana.",
+    "challenge": "Explorar uma forma de organizar tarefas de pesquisa, desenvolvimento e revisão.",
+    "learning": "Definir objetivos e critérios de qualidade antes de avaliar resultados gerados por IA.",
+    "next": "Continuar a revisão do protótipo experimental."
+  },
+  "closetai": {
+    "approach": "A proposta explora IA generativa como apoio à composição de looks e personalização, em uma interface visual interativa.",
+    "challenge": "Tornar a organização de peças e as sugestões de estilo simples e intuitivas.",
+    "learning": "Uma interface visual precisa equilibrar identidade estética e facilidade de uso.",
+    "next": "Revisar os fluxos de acesso, as sugestões de estilo e a experiência do protótipo."
+  },
+  "teacher": {
+    "approach": "O MVP documenta diagnóstico de lacunas, adaptação de atividades e apoio ao professor. A IA é opcional, e a decisão pedagógica permanece humana.",
+    "challenge": "Adaptar atividades às necessidades do aluno sem substituir a avaliação do professor nem afirmar resultados que os dados não sustentam.",
+    "learning": "A formação em Pedagogia ajuda a definir requisitos de aprendizagem; recomendações precisam ser explicáveis e avaliadas pelo docente.",
+    "next": "Realizar auditoria técnica e pedagógica, incluindo a qualidade das atividades e a privacidade dos dados."
+  },
+  "numerix": {
+    "approach": "O projeto explora gamificação e desenvolvimento web aplicados à educação. Não há confirmação de IA integrada à jogabilidade.",
+    "challenge": "Organizar desafios matemáticos adequados à série e à dificuldade, com uma progressão motivadora.",
+    "learning": "Uma experiência educativa precisa ser divertida sem abrir mão da correção matemática e da privacidade.",
+    "next": "Revisar conteúdo, progressão, jogabilidade e privacidade do ranking."
+  },
+  "ads": {
+    "approach": "Ferramentas de IA apoiam a elaboração e revisão de materiais. Explicações, exemplos e fontes precisam ser conferidos.",
+    "challenge": "Manter a consistência visual e pedagógica entre disciplinas sem repetir os mesmos mapas mentais.",
+    "learning": "Uma estrutura editorial padronizada facilita a revisão, enquanto exercícios e ilustrações devem refletir cada conteúdo.",
+    "next": "Concluir a revisão editorial, pedagógica e técnica antes de publicar a coleção integral."
+  }
+};
+
 // Images come from the user's original project files, not the concept artwork.
 const projectImages={
- teacher:{source:'Capturas reais ainda não incluídas; consulte o repositório público.',images:[]},
+ teacher:{"source":"Capturas do repositório público do System Teacher, referentes ao ambiente de demonstração. Os nomes e registros exibidos são dados de demonstração; as telas não representam validação pedagógica.","images":[{"src":"https://raw.githubusercontent.com/leticiabsouza09/system-teacher/main/docs/screenshots/dashboard_professor.png","title":"Painel de acompanhamento docente","alt":"Painel de demonstração do professor, com diagnósticos pendentes e ações de aprovação."},{"src":"https://raw.githubusercontent.com/leticiabsouza09/system-teacher/main/docs/screenshots/grid_minhas_turmas.png","title":"Gerenciamento de turmas","alt":"Tela de demonstração de gerenciamento de turma e seleção de disciplina."}]},
  numerix:{source:'Capturas reais ainda não incluídas; consulte o repositório público.',images:[]},
  caixapro:{source:'As capturas da v58 ainda não estão disponíveis no portfólio.',images:[]},
  investpro:{source:'Capturas originais da revisão visual e dos testes do InvestPro IA 1.0 RC9, em homologação. Os valores do painel são dados de teste.',images:[
@@ -71,7 +117,7 @@ let activeFilter='all';
 function render(){
  const list=projects.filter(p=>activeFilter==='all'||p.filters.includes(activeFilter));
  document.getElementById('count').textContent=list.length+' '+(list.length===1?'projeto':'projetos');
- grid.innerHTML=list.map(p=>'<article class="project-card frame"><div class="project-title"><span class="corner-star" aria-hidden="true">✦</span><h3>'+esc(p.name)+'</h3><span class="corner-star" aria-hidden="true">✦</span></div><button type="button" class="project-visual '+p.tone+'" data-project="'+p.id+'" aria-label="Conhecer '+esc(p.name)+'">'+visual(p)+'<span class="concept-label">Ilustração conceitual</span></button><div class="card-body"><div class="card-top"><span class="category">'+esc(p.category)+'</span><span class="state"><i></i>'+esc(p.state)+'</span></div><p>'+esc(p.desc)+'</p><div class="card-bottom"><div class="tags">'+p.tech.slice(0,2).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><button type="button" class="retro-btn details-btn" data-project="'+p.id+'">Ver detalhes</button></div></div></article>').join('');
+ grid.innerHTML=list.map(p=>'<article class="project-card frame"><div class="project-title"><span class="corner-star" aria-hidden="true">✦</span><h3>'+esc(p.name)+'</h3><span class="corner-star" aria-hidden="true">✦</span></div><button type="button" class="project-visual '+p.tone+'" data-project="'+p.id+'" aria-label="Conhecer '+esc(p.name)+'">'+visual(p)+'<span class="concept-label">Ilustração conceitual</span></button><div class="card-body"><div class="card-top"><span class="category">'+esc(p.category)+'</span><span class="state"><i></i>'+esc(p.state)+'</span></div><p>'+esc(p.desc)+'</p><div class="card-bottom"><div class="tags">'+p.tech.slice(0,2).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><button type="button" class="retro-btn details-btn" data-project="'+p.id+'">Estudo de caso</button></div></div></article>').join('');
 }
 render();
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(el=>{const selected=el===b;el.classList.toggle('active',selected);el.setAttribute('aria-pressed',String(selected));});render();}));
@@ -94,8 +140,8 @@ function selectImage(index){
  dialog.querySelectorAll('[data-image-index]').forEach(b=>{const selected=Number(b.dataset.imageIndex)===index;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));});
 }
 function caseMarkup(p){
- const c=caseStudies[p.id];if(!c)return '';
- return '<section class="case-study"><h3>O desafio</h3><p>'+esc(c.problem)+'</p><h3>O que busquei resolver</h3><p>'+esc(p.goal)+'</p><h3>Minha contribuição</h3><p>'+esc(c.contribution)+'</p><h3>Principais soluções e propostas</h3><ul>'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><h3>Evolução do projeto</h3><ol class="case-timeline">'+c.milestones.map(([version,description])=>'<li><strong>'+esc(version)+'</strong><p>'+esc(description)+'</p></li>').join('')+'</ol><div class="evidence-note"><h3>Evidências e validação</h3><p>'+esc(c.evidence)+'</p>'+(c.demo?'<div class="demo-access"><a class="retro-btn primary" href="'+esc(c.demo)+'" target="_blank" rel="noopener noreferrer">Visitar protótipo</a><span>O acesso externo pode exigir login e ainda está em ajuste.</span></div>':'')+(c.repo?'<div class="demo-access"><a class="retro-btn primary" href="'+esc(c.repo)+'" target="_blank" rel="noopener noreferrer">Ver repositório público</a></div>':'')+'</div><h3>Estágio atual</h3><p>'+esc(p.progress)+'</p><h3>Tecnologias e áreas</h3><div class="tags">'+p.tech.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></section>';
+ const c=caseStudies[p.id];if(!c)return '';const n=caseNotes[p.id];
+ return '<section class="case-study"><h3>O desafio</h3><p>'+esc(c.problem)+'</p><h3>O que busquei resolver</h3><p>'+esc(p.goal)+'</p><h3>Minha contribuição</h3><p>'+esc(c.contribution)+'</p><h3>Principais soluções e propostas</h3><ul>'+p.features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+(n?'<h3>Papel da IA e abordagem</h3><p>'+esc(n.approach)+'</p><h3>Desafio técnico ou pedagógico</h3><p>'+esc(n.challenge)+'</p><h3>Aprendizados e critérios de qualidade</h3><p>'+esc(n.learning)+'</p>':'')+'<h3>Evolução do projeto</h3><ol class="case-timeline">'+c.milestones.map(([version,description])=>'<li><strong>'+esc(version)+'</strong><p>'+esc(description)+'</p></li>').join('')+'</ol><div class="evidence-note"><h3>Evidências e validação</h3><p>'+esc(c.evidence)+'</p>'+(c.demo?'<div class="demo-access"><a class="retro-btn primary" href="'+esc(c.demo)+'" target="_blank" rel="noopener noreferrer">Visitar protótipo</a><span>O acesso externo pode exigir login e ainda está em ajuste.</span></div>':'')+(c.repo?'<div class="demo-access"><a class="retro-btn primary" href="'+esc(c.repo)+'" target="_blank" rel="noopener noreferrer">Ver repositório público</a></div>':'')+'</div><h3>Estágio atual</h3><p>'+esc(p.progress)+'</p>'+(n?'<h3>Próximo passo</h3><p>'+esc(n.next)+'</p>':'')+'<h3>Tecnologias e áreas</h3><div class="tags">'+p.tech.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></section>';
 }
 function openProject(id){
  const p=projects.find(x=>x.id===id);if(!p)return;
